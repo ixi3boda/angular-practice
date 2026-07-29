@@ -1,0 +1,45 @@
+<div class="calculator-card">
+  <h1>Angular Calculator</h1>
+
+  <div class="input-group">
+    <label for="firstValue">First number</label>
+    <input
+      id="firstValue"
+      type="number"
+      [(ngModel)]="firstValue"
+      name="firstValue"
+      placeholder="e.g. 10" />
+  </div>
+
+  <div class="input-group">
+    <label for="operation">Operation</label>
+    <select id="operation" [(ngModel)]="selectedOperation" name="operation">
+      <option *ngFor="let op of operations" [value]="op.value">
+        {{ op.label }} ({{ op.symbol }})
+      </option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label for="secondValue">Second number</label>
+    <input
+      id="secondValue"
+      type="number"
+      [(ngModel)]="secondValue"
+      name="secondValue"
+      placeholder="e.g. 5" />
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="calculate()">Calculate</button>
+    <button type="button" class="btn-secondary" (click)="reset()">Reset</button>
+  </div>
+
+  <div class="result" *ngIf="result !== null">
+    Result: <strong>{{ result }}</strong>
+  </div>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+</div>
